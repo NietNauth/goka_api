@@ -1,0 +1,107 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  fullName  String
+  email     String    @unique
+  password  String
+  phone     String?
+  avatar    String?
+  role      String    @default("customer")
+  isEmailVerified Boolean @default(false)
+  emailVerificationToken String? @db.VarChar(255)
+  createdAt DateTime  @default(now())
+  bookings  Booking[]
+  reviews   Review[]
+}
+
+model Room {
+  id          Int         @id @default(autoincrement())
+  title       String
+  slug        String      @unique
+  description String      @db.Text
+  price       Float
+  capacity    Int
+  thumbnail   String?
+  amenities   String?     @db.Text
+  area        Int?
+  bedCount    Int?
+  quantity    Int         @default(1)
+  status      String      @default("available")
+  createdAt   DateTime    @default(now())
+  images      RoomImage[]
+  bookings    Booking[]
+  reviews     Review[]
+}
+
+model RoomImage {
+  id       Int    @id @default(autoincrement())
+  roomId   Int
+  imageUrl String
+  room     Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id            Int       @id @default(autoincrement())
+  userId        Int
+  roomId        Int
+  checkIn       DateTime
+  checkOut      DateTime
+  totalPrice    Float
+  discountAmount Float    @default(0)
+  couponId      Int?
+  bookingStatus String    @default("pending")
+  paymentStatus String    @default("unpaid")
+  actualCheckIn DateTime?
+  actualCheckOut DateTime?
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room          Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  coupon        Coupon?   @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  payments      Payment[]
+}
+
+model Coupon {
+  id                Int       @id @default(autoincrement())
+  code              String    @unique
+  discountType      String    @default("fixed") // "fixed" or "percentage"
+  discountValue     Float
+  maxDiscountAmount Float?
+  minBookingAmount  Float     @default(0)
+  startDate         DateTime?
+  endDate           DateTime?
+  usageLimit        Int?
+  usedCount         Int       @default(0)
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  bookings          Booking[]
+}
+
+model Payment {
+  id              Int      @id @default(autoincrement())
+  bookingId       Int
+  method          String
+  transactionCode String?  @unique
+  amount          Float
+  status          String   @default("pending")
+  createdAt       DateTime @default(now())
+  booking         Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  roomId    Int
+  rating    Int
+  comment   String   @db.Text
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}

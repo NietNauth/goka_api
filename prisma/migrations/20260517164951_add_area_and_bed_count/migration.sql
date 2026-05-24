@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE `room` ADD COLUMN `area` INTEGER NULL,
+    ADD COLUMN `bedCount` INTEGER NULL;
