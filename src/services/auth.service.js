@@ -60,6 +60,11 @@ export const login = async (email, password) => {
     throw new Error('Tài khoản của bạn chưa được xác thực email. Vui lòng kiểm tra hộp thư để kích hoạt.');
   }
 
+  // Check account block status
+  if (user.status === 'blocked') {
+    throw new Error('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Quản trị viên.');
+  }
+
   const token = generateToken({ id: user.id, role: user.role });
 
   const { password: _, ...userWithoutPassword } = user;

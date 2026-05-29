@@ -15,6 +15,7 @@ model User {
   phone     String?
   avatar    String?
   role      String    @default("customer")
+  status    String    @default("active")
   isEmailVerified Boolean @default(false)
   emailVerificationToken String? @db.VarChar(255)
   createdAt DateTime  @default(now())
@@ -101,6 +102,8 @@ model Review {
   roomId    Int
   rating    Int
   comment   String   @db.Text
+  status    String   @default("pending")
+  reply     String?  @db.Text
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)

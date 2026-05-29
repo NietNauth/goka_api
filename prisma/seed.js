@@ -61,7 +61,7 @@ async function main() {
       description: 'Chỗ nghỉ lý tưởng với tầm nhìn hướng biển tuyệt đẹp, trang bị đầy đủ tiện nghi cao cấp, giường cỡ King, ban công riêng và bồn tắm sang trọng.',
       price: 1500000,
       capacity: 2,
-      thumbnail: 'https://images.unsplash.com/photo-1611891405120-449e29a99793',
+      thumbnail: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39',
       status: 'available',
       images: {
         create: [

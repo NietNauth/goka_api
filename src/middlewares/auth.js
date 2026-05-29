@@ -24,6 +24,10 @@ export const authenticate = async (req, res, next) => {
       return sendError(res, 'Người dùng không tồn tại trên hệ thống.', null, 404);
     }
 
+    if (user.status === 'blocked') {
+      return sendError(res, 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Quản trị viên.', null, 401);
+    }
+
     req.user = user;
     next();
   } catch (error) {

@@ -98,7 +98,7 @@ export const sendBookingPendingEmail = async (booking, user, room) => {
         </div>
 
         <div style="text-align: center; margin-bottom: 24px;">
-          <a href="http://localhost:5173/my-bookings" style="display: inline-block; background-color: #0284c7; color: #ffffff; padding: 12px 28px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 13px; box-shadow: 0 4px 6px rgba(2,132,199,0.15);">
+          <a href="${process.env.FRONTEND_URL || 'http://localhost:3001'}/my-bookings" style="display: inline-block; background-color: #0284c7; color: #ffffff; padding: 12px 28px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 13px; box-shadow: 0 4px 6px rgba(2,132,199,0.15);">
             Thanh toán phòng ngay
           </a>
         </div>
@@ -199,7 +199,7 @@ export const sendBookingConfirmedEmail = async (booking, user, room) => {
         </div>
 
         <div style="text-align: center; margin-bottom: 24px;">
-          <a href="http://localhost:5173/my-bookings" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 28px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 13px; box-shadow: 0 4px 6px rgba(5,150,105,0.15);">
+          <a href="${process.env.FRONTEND_URL || 'http://localhost:3001'}/my-bookings" style="display: inline-block; background-color: #059669; color: #ffffff; padding: 12px 28px; border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 13px; box-shadow: 0 4px 6px rgba(5,150,105,0.15);">
             Xem Lịch Sử Đặt Phòng
           </a>
         </div>

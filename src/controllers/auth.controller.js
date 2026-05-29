@@ -45,8 +45,10 @@ export const verifyEmail = async (req, res, next) => {
   try {
     const { token } = req.query;
     await authService.verifyEmail(token);
-    return res.redirect('http://localhost:5173/login?verified=true');
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
+    return res.redirect(`${frontendUrl}/login?verified=true`);
   } catch (error) {
-    return res.redirect(`http://localhost:5173/login?verified=error&message=${encodeURIComponent(error.message)}`);
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3001';
+    return res.redirect(`${frontendUrl}/login?verified=error&message=${encodeURIComponent(error.message)}`);
   }
 };
